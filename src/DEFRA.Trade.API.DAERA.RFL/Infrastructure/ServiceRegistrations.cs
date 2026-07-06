@@ -2,6 +2,7 @@
 // Licensed under the Open Government Licence v3.0.
 
 using Defra.Trade.Common.Function.Health.HealthChecks;
+using DEFRA.Trade.API.DAERA.RFL.Logic.HealthChecks;
 using DEFRA.Trade.API.DAERA.RFL.Logic.Services;
 using DEFRA.Trade.API.DAERA.RFL.Logic.Services.Interfaces;
 using FluentValidation.AspNetCore;
@@ -44,12 +45,18 @@ public static class ServiceRegistrations
 
     private static IServiceCollection AddDaeraCertificatesHealthChecks(this IServiceCollection services, IConfiguration configuration)
     {
+        var serviceBusSettings = new RflServiceBusSettings
+        {
+            ConnectionString = configuration.GetValue<string>("Queues:EhcoRfl:Update:ConnectionString"),
+            QueueName = configuration.GetValue<string>("Queues:EhcoRfl:Update:QueueName")
+        };
+
         services.AddHealthChecks()
             .AddCheck<AppSettingHealthCheck>("Queues:EhcoRfl:Update:ConnectionString")
             .AddCheck<AppSettingHealthCheck>("DaeraRflApiSettings:BaseUrl")
             .AddCheck<AppSettingHealthCheck>("ProtectiveMonitoringSettings:Environment")
             .AddCheck<AppSettingHealthCheck>("DaeraRflApiSettings:DaeraRflApiPathV1")
-            .AddAzureServiceBusCheck(configuration, "Queues:EhcoRfl:Update:ConnectionString", EhcoRflUpdateQueueClient.OptionsName);
+            .AddAzureServiceBusQueueCheck(serviceBusSettings, EhcoRflUpdateQueueClient.OptionsName);
 
         return services;
     }
