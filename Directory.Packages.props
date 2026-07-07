@@ -14,7 +14,7 @@
     <PackageVersion Include="coverlet.collector" Version="6.0.2" />
     <PackageVersion Include="Defra.Trade.API.CertificatesStore.V1.ApiClient" Version="2.4.2" />
     <PackageVersion Include="Defra.Trade.Common" Version="5.0.2" />
-    <PackageVersion Include="Defra.Trade.Common.Api" Version="4.0.3" />
+    <PackageVersion Include="Defra.Trade.Common.Api" Version="4.0.3" ApiXmlDoc="$(NuGetPackageRoot)defra.trade.common.api\4.0.3\lib\net10.0\Defra.Trade.Common.Api.xml"  />
     <PackageVersion Include="Defra.Trade.Common.Audit" Version="4.0.1" />
     <PackageVersion Include="Defra.Trade.Common.ExternalApi" Version="4.0.8" />
     <PackageVersion Include="Defra.Trade.Common.Function.Health" Version="4.1.4" />

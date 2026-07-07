@@ -26,14 +26,14 @@
 
 	<Target Name="BuildCopyPackagesXmlDoc" AfterTargets="Build">
 		<ItemGroup>
-			<PackageReferenceFiles Condition="%(PackageReference.ApiXmlDoc) != ''" Include="%(PackageReference.ApiXmlDoc)" />
+      <PackageReferenceFiles Condition="%(PackageReference.ApiXmlDoc) != ''" Include="%(PackageReference.ApiXmlDoc)" />
 		</ItemGroup>
 		<Copy SourceFiles="@(PackageReferenceFiles)" DestinationFolder="$(OutDir)" />
 	</Target>
-	
+
 	<Target Name="PublishCopyPackagesXmlDoc" AfterTargets="PrepareForPublish">
 		<ItemGroup>
-			<PackageReferenceFiles Condition="%(PackageReference.ApiXmlDoc) != ''" Include="%(PackageReference.ApiXmlDoc)" />
+      <PackageReferenceFiles Condition="%(PackageReference.ApiXmlDoc) != ''" Include="%(PackageReference.ApiXmlDoc)" />
 		</ItemGroup>
 		<Copy SourceFiles="@(PackageReferenceFiles)" DestinationFolder="$(PublishDir)" />
 	</Target>
