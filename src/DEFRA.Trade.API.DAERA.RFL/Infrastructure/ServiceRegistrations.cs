@@ -23,16 +23,16 @@ public static class ServiceRegistrations
     public static IServiceCollection AddServiceRegistrations(this IServiceCollection services, IConfiguration configuration)
     {
         return services
-            .AddAutoMapper(typeof(Startup))
-            .AddValidatorsFromAssemblyContaining<Startup>(lifetime: ServiceLifetime.Transient)
+            .AddAutoMapper(typeof(Program))
+            .AddValidatorsFromAssemblyContaining<Program>(lifetime: ServiceLifetime.Transient)
             .AddFluentValidationAutoValidation()
-            .AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Startup).Assembly))
+            .AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly))
             .AddV1Registrations(configuration)
             .AddLogicRegistrations()
             .AddApiOptions(configuration)
             .AddSwaggerExamples()
             .AddProtectiveMonitoring(configuration)
-            .AddDaeraCertificatesHealthChecks(configuration);
+            .AddDaeraCertificatesHealthChecks();
     }
 
     private static IServiceCollection AddApiOptions(this IServiceCollection services, IConfiguration configuration)
@@ -42,14 +42,13 @@ public static class ServiceRegistrations
         return services;
     }
 
-    private static IServiceCollection AddDaeraCertificatesHealthChecks(this IServiceCollection services, IConfiguration configuration)
+    private static IServiceCollection AddDaeraCertificatesHealthChecks(this IServiceCollection services)
     {
         services.AddHealthChecks()
             .AddCheck<AppSettingHealthCheck>("Queues:EhcoRfl:Update:ConnectionString")
             .AddCheck<AppSettingHealthCheck>("DaeraRflApiSettings:BaseUrl")
             .AddCheck<AppSettingHealthCheck>("ProtectiveMonitoringSettings:Environment")
-            .AddCheck<AppSettingHealthCheck>("DaeraRflApiSettings:DaeraRflApiPathV1")
-            .AddAzureServiceBusCheck(configuration, "Queues:EhcoRfl:Update:ConnectionString", EhcoRflUpdateQueueClient.OptionsName);
+            .AddCheck<AppSettingHealthCheck>("DaeraRflApiSettings:DaeraRflApiPathV1");
 
         return services;
     }
