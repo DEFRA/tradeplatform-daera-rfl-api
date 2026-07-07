@@ -14,26 +14,26 @@
 		<PackageReference Include="Defra.Trade.Common.Function.Health" />
 		<PackageReference Include="Defra.Trade.ProtectiveMonitoring" />
 		<PackageReference Include="MediatR" />
-		<PackageReference Include="Defra.Trade.Common.Api" />
+		<PackageReference Include="Defra.Trade.Common.Api" GeneratePathProperty="true" />
 		<PackageReference Include="Defra.Trade.Common.ExternalApi" />
 		<PackageReference Include="FluentValidation" />
 		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
 	</ItemGroup>
-  
+
 	<ItemGroup>
-	  <ProjectReference Include="..\DEFRA.Trade.API.DAERA.RFL.Logic\DEFRA.Trade.API.DAERA.RFL.Logic.csproj" />
+		<ProjectReference Include="..\DEFRA.Trade.API.DAERA.RFL.Logic\DEFRA.Trade.API.DAERA.RFL.Logic.csproj" />
 	</ItemGroup>
 
 	<Target Name="BuildCopyPackagesXmlDoc" AfterTargets="Build">
 		<ItemGroup>
-      <PackageReferenceFiles Condition="%(PackageReference.ApiXmlDoc) != ''" Include="%(PackageReference.ApiXmlDoc)" />
+			<PackageReferenceFiles Include="$(PkgDefra_Trade_Common_Api)\lib\net10.0\Defra.Trade.Common.Api.xml" Condition="Exists('$(PkgDefra_Trade_Common_Api)\lib\net10.0\Defra.Trade.Common.Api.xml')" />
 		</ItemGroup>
 		<Copy SourceFiles="@(PackageReferenceFiles)" DestinationFolder="$(OutDir)" />
 	</Target>
 
 	<Target Name="PublishCopyPackagesXmlDoc" AfterTargets="PrepareForPublish">
 		<ItemGroup>
-      <PackageReferenceFiles Condition="%(PackageReference.ApiXmlDoc) != ''" Include="%(PackageReference.ApiXmlDoc)" />
+			<PackageReferenceFiles Include="$(PkgDefra_Trade_Common_Api)\lib\net10.0\Defra.Trade.Common.Api.xml" Condition="Exists('$(PkgDefra_Trade_Common_Api)\lib\net10.0\Defra.Trade.Common.Api.xml')" />
 		</ItemGroup>
 		<Copy SourceFiles="@(PackageReferenceFiles)" DestinationFolder="$(PublishDir)" />
 	</Target>
