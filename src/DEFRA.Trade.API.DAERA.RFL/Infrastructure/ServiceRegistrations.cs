@@ -2,7 +2,6 @@
 // Licensed under the Open Government Licence v3.0.
 
 using Defra.Trade.Common.Function.Health.HealthChecks;
-using DEFRA.Trade.API.DAERA.RFL.Logic.HealthChecks;
 using DEFRA.Trade.API.DAERA.RFL.Logic.Services;
 using DEFRA.Trade.API.DAERA.RFL.Logic.Services.Interfaces;
 using FluentValidation.AspNetCore;
@@ -24,10 +23,10 @@ public static class ServiceRegistrations
     public static IServiceCollection AddServiceRegistrations(this IServiceCollection services, IConfiguration configuration)
     {
         return services
-            .AddAutoMapper(typeof(Startup))
-            .AddValidatorsFromAssemblyContaining<Startup>(lifetime: ServiceLifetime.Transient)
+            .AddAutoMapper(typeof(Program))
+            .AddValidatorsFromAssemblyContaining<Program>(lifetime: ServiceLifetime.Transient)
             .AddFluentValidationAutoValidation()
-            .AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Startup).Assembly))
+            .AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly))
             .AddV1Registrations(configuration)
             .AddLogicRegistrations()
             .AddApiOptions(configuration)
@@ -45,18 +44,11 @@ public static class ServiceRegistrations
 
     private static IServiceCollection AddDaeraCertificatesHealthChecks(this IServiceCollection services, IConfiguration configuration)
     {
-        var serviceBusSettings = new RflServiceBusSettings
-        {
-            ConnectionString = configuration.GetValue<string>("Queues:EhcoRfl:Update:ConnectionString"),
-            QueueName = configuration.GetValue<string>("Queues:EhcoRfl:Update:QueueName")
-        };
-
         services.AddHealthChecks()
             .AddCheck<AppSettingHealthCheck>("Queues:EhcoRfl:Update:ConnectionString")
             .AddCheck<AppSettingHealthCheck>("DaeraRflApiSettings:BaseUrl")
             .AddCheck<AppSettingHealthCheck>("ProtectiveMonitoringSettings:Environment")
-            .AddCheck<AppSettingHealthCheck>("DaeraRflApiSettings:DaeraRflApiPathV1")
-            .AddAzureServiceBusQueueCheck(serviceBusSettings, EhcoRflUpdateQueueClient.OptionsName);
+            .AddCheck<AppSettingHealthCheck>("DaeraRflApiSettings:DaeraRflApiPathV1");
 
         return services;
     }
