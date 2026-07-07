@@ -32,7 +32,7 @@ public static class ServiceRegistrations
             .AddApiOptions(configuration)
             .AddSwaggerExamples()
             .AddProtectiveMonitoring(configuration)
-            .AddDaeraCertificatesHealthChecks(configuration);
+            .AddDaeraCertificatesHealthChecks();
     }
 
     private static IServiceCollection AddApiOptions(this IServiceCollection services, IConfiguration configuration)
@@ -42,7 +42,7 @@ public static class ServiceRegistrations
         return services;
     }
 
-    private static IServiceCollection AddDaeraCertificatesHealthChecks(this IServiceCollection services, IConfiguration configuration)
+    private static IServiceCollection AddDaeraCertificatesHealthChecks(this IServiceCollection services)
     {
         services.AddHealthChecks()
             .AddCheck<AppSettingHealthCheck>("Queues:EhcoRfl:Update:ConnectionString")

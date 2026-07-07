@@ -38,8 +38,3 @@ app.UseTradeExternalAuditing();
 app.UseTradeApp(app.Environment);
 
 await app.RunAsync();
-
-/// <summary>
-/// Partial Program class to enable integration test WebApplicationFactory access.
-/// </summary>
-public partial class Program;
