@@ -8,7 +8,7 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace DEFRA.Trade.API.DAERA.RFL.IntegrationTests.V1.Controllers.MonitorController;
 
-public class HealthTests(DaeraRflApplicationFactory<Startup> webApplicationFactory) : IClassFixture<DaeraRflApplicationFactory<Startup>>
+public class HealthTests(DaeraRflApplicationFactory<Program> webApplicationFactory) : IClassFixture<DaeraRflApplicationFactory<Program>>
 {
     private const string DefaultClientIpAddress = "12.34.56.789";
 

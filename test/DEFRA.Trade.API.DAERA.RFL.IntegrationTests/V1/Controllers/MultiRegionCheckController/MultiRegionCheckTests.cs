@@ -5,11 +5,11 @@ using DEFRA.Trade.API.DAERA.RFL.IntegrationTests.Infrastructure;
 
 namespace DEFRA.Trade.API.DAERA.RFL.IntegrationTests.V1.Controllers.MultiRegionCheckController;
 
-public class MultiRegionCheckTests(DaeraRflApplicationFactory<Startup> webApplicationFactory) : IClassFixture<DaeraRflApplicationFactory<Startup>>
+public class MultiRegionCheckTests(DaeraRflApplicationFactory<Program> webApplicationFactory) : IClassFixture<DaeraRflApplicationFactory<Program>>
 {
     private const string DefaultClientIpAddress = "12.34.56.789";
 
-    private readonly DaeraRflApplicationFactory<Startup> _webApplicationFactory = webApplicationFactory ?? throw new ArgumentNullException(nameof(webApplicationFactory));
+    private readonly DaeraRflApplicationFactory<Program> _webApplicationFactory = webApplicationFactory ?? throw new ArgumentNullException(nameof(webApplicationFactory));
 
     [Fact]
     public async Task MultiRegionCheck_WhenCalled_ShouldReturnTheRegion()
